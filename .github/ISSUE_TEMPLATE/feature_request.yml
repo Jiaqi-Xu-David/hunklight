@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to a real review workflow
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Describe the review task and where Hunklight gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior
+      description: Include alternatives if useful.
