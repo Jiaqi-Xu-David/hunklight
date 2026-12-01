@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn a Git diff into a portable code review. Explore the change map, leave notes, and export one offline HTML file. Free, open source, zero dependencies.">
+<meta name="theme-color" content="#101513">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<title>__TITLE__ · Hunklight</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to review</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Hunklight home"><span class="brand-icon" aria-hidden="true">±</span>hunklight<span class="version">/ 0.1</span></a>
+  <span class="local-label">LOCAL BY DESIGN</span>
+  <nav aria-label="Main"><button id="theme" class="quiet" aria-label="Switch color theme">Light mode</button><button id="help" class="quiet" aria-label="Keyboard shortcuts">Shortcuts <kbd>?</kbd></button><a class="github" href="https://github.com/Jiaqi-Xu-David/hunklight" target="_blank" rel="noopener noreferrer">☆ Star on GitHub</a></nav>
+</header>
+<main>
+  <section class="intro" aria-labelledby="hero-title">
+    <div><p class="eyebrow">A LITTLE CLARITY FOR YOUR NEXT REVIEW</p><h1 id="hero-title">Big diff.<br><span>Clear picture.</span></h1><p class="lede">See what changed. Leave thoughtful notes.<br>Take the whole review with you, in one HTML file.</p>
+    <div class="hero-actions"><button id="open-import" class="primary">Open your diff <span aria-hidden="true">+</span></button><button id="load-demo" class="secondary">Explore a sample</button></div>
+    <p class="privacy">No account. No uploads. No runtime dependencies.</p></div>
+    <div class="terminal" aria-label="Command line example"><div class="terminal-chrome"><span></span><span></span><span></span><p>ONE FILE. ANYWHERE.</p></div><code><span class="muted"># your changes, ready to review</span><br><span class="prompt">$</span> git diff --no-color | hunklight<br><br><span class="terminal-success">✓</span> review.html<br><span class="muted">  Change map, notes &amp; review progress.<br>  Opens offline. Travels well.</span></code><div class="terminal-footer"><span>MIT LICENSE</span><span>OPEN SOURCE</span><span>100% CLIENT-SIDE</span></div></div>
+  </section>
+  <section id="workspace" class="workspace" tabindex="-1" aria-label="Diff review workspace">
+    <div class="workspace-heading"><div><p class="eyebrow" id="source-label">SAMPLE REVIEW</p><h2 id="review-title">Loading review…</h2></div><div class="workspace-actions"><button id="export-notes" class="secondary">Export notes .md</button><button id="export-html" class="primary">Save review .html</button></div></div>
+    <div id="stats" class="stats" aria-label="Change statistics"></div>
+    <div id="warnings" class="warnings" role="status" hidden></div>
+    <div class="map-heading"><span>CHANGE MAP <span class="muted">/ sized by changed lines</span></span><span class="map-legend"><i class="legend-add"></i> added <i class="legend-delete"></i> removed</span></div>
+    <div id="change-map" class="change-map" aria-label="File change map"></div>
+    <div class="review-layout">
+      <aside class="sidebar" aria-label="Changed files">
+        <div class="sidebar-head"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search paths and code…" aria-label="Search paths and code"><kbd>/</kbd></label><div class="filters"><label><input id="hide-generated" type="checkbox"> Hide generated</label><label><input id="unreviewed" type="checkbox"> Unreviewed only</label></div><label class="sort-label">Sort <select id="sort"><option value="original">Diff order</option><option value="churn">Most changed</option><option value="path">File path</option></select></label></div>
+        <div id="file-list" class="file-list"></div>
+        <div class="review-progress"><div><span id="progress-label">0 reviewed</span><span id="progress-percent">0%</span></div><progress id="progress" max="100" value="0" aria-label="Files reviewed"></progress></div>
+      </aside>
+      <section class="viewer" aria-label="Selected file">
+        <div class="file-toolbar"><div class="file-title-group"><span id="file-status" class="status-pill"></span><h3 id="file-title"></h3></div><button id="mark-reviewed" class="secondary">Mark reviewed <kbd>R</kbd></button></div>
+        <div class="viewer-options"><div class="segmented" role="group" aria-label="Diff layout"><button id="unified" aria-pressed="true">Unified</button><button id="split" aria-pressed="false">Split</button></div><label><input id="wrap" type="checkbox"> Wrap lines</label><span id="file-count" class="muted"></span></div>
+        <div id="file-meta" class="file-meta"></div>
+        <div id="diff" class="diff" tabindex="0" aria-label="Code changes"></div>
+        <div id="note-panel" class="note-panel"><label for="note">REVIEW NOTE <span class="muted">/ stays with this file</span></label><textarea id="note" rows="3" placeholder="What should change? Add context for a teammate or coding agent."></textarea><p>Held in this tab. Save the HTML to keep your notes and progress.</p></div>
+      </section>
+    </div>
+  </section>
+  <section class="principles" aria-label="How it works"><article><span class="principle-icon">01 / READ</span><h3>Find your starting point.</h3><p>A proportional map reveals where the change lives. Filter generated files and search code without losing the bigger picture.</p></article><article><span class="principle-icon">02 / REVIEW</span><h3>Keep a human in the loop.</h3><p>Read the actual diff, leave a note, mark a file reviewed. Export your feedback as Markdown for a teammate or a coding agent.</p></article><article><span class="principle-icon">03 / TAKE IT WITH YOU</span><h3>A review you can hand over.</h3><p>One self-contained HTML file. No server, no account, no network requests from the viewer. Open it wherever you work.</p></article></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">±</span>hunklight</a><p>Made for the moment between generating code and trusting it.</p><a href="https://github.com/Jiaqi-Xu-David/hunklight" target="_blank" rel="noopener noreferrer">Source &amp; documentation</a></footer>
+<dialog id="import-dialog"><form id="import-form"><div class="dialog-heading"><h2>Bring your diff.</h2><button type="button" class="quiet close-dialog" aria-label="Close import">✕</button></div><p>Paste a unified diff, or choose a .diff / .patch file. Processed only in this browser.</p><label for="import-title">Review title</label><input id="import-title" maxlength="160" placeholder="Reviewing my latest changes"><label for="paste">Diff text</label><textarea id="paste" rows="10" spellcheck="false" placeholder="git diff --no-color&#10;git diff --cached --no-color&#10;git diff main...HEAD --no-color"></textarea><div class="file-picker"><label for="file-input">Or choose a local file</label><input id="file-input" type="file" accept=".diff,.patch,.txt,text/plain"></div><p class="limit">Up to 8 MiB / 120,000 lines. Standard unified diffs; combined merge diffs are not supported.</p><p id="import-error" class="error" role="alert"></p><button class="primary" type="submit">Start review</button></form></dialog>
+<dialog id="help-dialog"><div class="dialog-heading"><h2>A few useful keys.</h2><button class="quiet close-dialog" aria-label="Close shortcuts">✕</button></div><dl class="shortcut-list"><dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>Next / previous visible file</dd><dt><kbd>R</kbd></dt><dd>Toggle selected file reviewed</dd><dt><kbd>/</kbd></dt><dd>Search paths and code</dd><dt><kbd>?</kbd></dt><dd>Show this help</dd><dt><kbd>Esc</kbd></dt><dd>Close dialog</dd></dl><p>Drop a .diff or .patch anywhere to start a review.<br>Notes and source stay in memory until you save the HTML.</p></dialog>
+<div id="drop-overlay" hidden>Drop your diff here<span>Local file · nothing uploaded</span></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>
