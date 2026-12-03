@@ -6,9 +6,13 @@ Hunklight turns a patch into **one self-contained HTML file** with a change map,
 
 No account, server, API key, or runtime dependency. MIT licensed.
 
+[![Hunklight: a file change map, searchable diff, review progress, and a note in one offline page](docs/preview.jpg)](https://jiaqi-xu-david.github.io/hunklight/)
+
 ## Try it in 30 seconds
 
 **Browser:** open the [demo](https://Jiaqi-Xu-David.github.io/hunklight/) and choose **Open your diff**, or drop a `.diff` / `.patch` file onto the page. Use **Save review .html** to keep an offline copy, including your notes.
+
+**Offline from the start:** [download hunklight.html](https://github.com/Jiaqi-Xu-David/hunklight/releases/latest/download/hunklight.html), open it in your browser, and load a patch. No installation needed.
 
 **CLI:** requires Node.js 20 or newer. Install directly from this repository:
 

@@ -8,9 +8,13 @@
 
 不需要账号、后端或 API Key，运行时没有第三方依赖，MIT 开源。
 
+[![Hunklight 实际界面：文件改动地图、代码差异、审查进度与逐文件笔记](docs/preview.jpg)](https://jiaqi-xu-david.github.io/hunklight/)
+
 ## 快速开始
 
 **直接用浏览器：**打开在线体验，点击 **Open your diff** 粘贴补丁，或者拖入 `.diff` / `.patch` 文件。点击 **Save review .html**，将补丁、笔记和审查进度一起保存。保存后的文件可以离线打开。
+
+**从一开始就离线使用：**[下载 hunklight.html](https://github.com/Jiaqi-Xu-David/hunklight/releases/latest/download/hunklight.html)，用浏览器打开，再导入补丁，无需安装。
 
 **命令行：**需要 Node.js 20 或更新版本。
 
