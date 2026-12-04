@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm run check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   deploy:
